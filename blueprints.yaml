@@ -1,0 +1,49 @@
+name: Plandalf
+slug: plandalf
+type: plugin
+version: 1.0.0
+description: Add Buy buttons, inline Checkouts and Deadline timers to Grav.
+icon: shopping-cart
+author:
+  name: Plandalf
+  email: hello@plandalf.com
+  url: https://plandalf.com
+homepage: https://github.com/plandalf/grav-plugin-plandalf
+bugs: https://github.com/plandalf/grav-plugin-plandalf/issues
+keywords: checkout, commerce, deadline timer
+license: MIT
+compatibility:
+  grav: ['1.7', '2.0']
+dependencies:
+  - { name: grav, version: '>=1.7.0' }
+form:
+  validation: strict
+  fields:
+    enabled:
+      type: toggle
+      label: Plugin status
+      highlight: 1
+      default: 1
+      options: { 1: Enabled, 0: Disabled }
+      validate: { type: bool }
+    host:
+      type: text
+      label: Plandalf host
+      help: Deadline timers require your shop's own host, such as shop.plandalf.dev. Enter the hostname without https:// or a path.
+      default: admin.plandalf.dev
+      validate:
+        required: true
+        pattern: '^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.plandalf\.dev$'
+    mode:
+      type: select
+      label: Default Checkout mode
+      default: live
+      options: { live: Live, test: Test }
+      validate: { required: true, pattern: '^(live|test)$' }
+    sitewide:
+      type: toggle
+      label: Load on every page
+      default: 0
+      highlight: 1
+      options: { 1: Yes, 0: No }
+      validate: { type: bool }

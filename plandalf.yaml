@@ -1,0 +1,4 @@
+enabled: true
+host: admin.plandalf.dev
+mode: live
+sitewide: false
