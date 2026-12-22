@@ -44,6 +44,10 @@ The visitor's browser loads `https://<host>/js/plandalf-sdk.js` asynchronously o
 
 The setup guide with screenshots is at [plandalf.com/docs/websites/grav](https://plandalf.com/docs/websites/grav).
 
+## Test before you sell
+
+Test needs your site's address in Plandalf under **Settings → Advanced → Test domains**, and a Stripe test account. Without both, buyers get a live checkout even when the mode is Test. Look for the yellow **Test mode** strip before you pay with a test card. See [Test mode](https://plandalf.com/docs/get-started/test-mode).
+
 ## Development
 
 Run `php tests/run.php`.
